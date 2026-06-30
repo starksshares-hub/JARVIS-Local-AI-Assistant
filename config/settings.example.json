@@ -1,0 +1,26 @@
+{
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "generate_endpoint": "http://localhost:11434/api/generate",
+    "tags_endpoint": "http://localhost:11434/api/tags",
+    "default_model": "qwen2.5-coder:3b",
+    "optional_chat_model": "llama3.2:3b",
+    "request_timeout_seconds": 180
+  },
+  "assistant": {
+    "name": "Baby JARVIS",
+    "default_mood": "jarvis",
+    "stream_responses": true
+  },
+  "memory": {
+    "profile_path": "memory/profile.md",
+    "questions_log_path": "memory/questions.jsonl",
+    "lessons_log_path": "memory/lessons.jsonl",
+    "emotion_state_path": "memory/emotion_state.json"
+  },
+  "tools": {
+    "enable_pc_control": true,
+    "enable_live_info": true,
+    "require_confirmation_for_medium_risk": true
+  }
+}

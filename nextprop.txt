@@ -1,0 +1,157 @@
+@Ponytail
+
+Add v3.4: Alive Conversation Engine.
+
+Problem:
+JARVIS works, but it still feels like a robotic terminal chatbot. I want it to feel more alive like ChatGPT/JARVIS: natural, emotionally aware, context-aware, fun when appropriate, serious when needed.
+
+Important:
+Do not add paid APIs.
+Do not add new dependencies.
+Do not break command routing, live tools, memory, debug mode, or safe command rules.
+Keep code minimal and beginner-friendly.
+
+Goal:
+Add a lightweight conversation engine that controls tone, context, mood, and reply style before sending messages to Ollama.
+
+Requirements:
+
+1. Create a simple module if helpful:
+   conversation_engine.py
+
+2. Add response intent detection:
+   Detect user intent before normal chat:
+
+* greeting
+* thanks
+* goodbye
+* frustration
+* excitement
+* confusion
+* boredom
+* command request
+* debug/error request
+* learning/explanation request
+* normal chat
+
+Use simple keyword/rule matching only.
+
+3. Add natural small-talk replies without Ollama for:
+
+* hi / hey / hello / hllo / hety / hii
+* thanks / thank you / thx
+* bye / good night
+* lol / haha / lmao
+* im bored
+* im stuck
+* it worked
+* it broke again
+
+Replies should be short, alive, and mood-aware.
+
+Examples:
+If user says "im bored":
+
+* "Dangerous sentence. That’s usually how side projects are born."
+* "Good. Boredom is startup fuel. Want a quick project idea or chaos mode?"
+
+If user says "it broke again":
+
+* "Of course it did. Software has personality issues. Show me the error."
+* "Good, now we have a target. Paste the error."
+
+If user says "finally it worked":
+
+* "Yessir. Lock that win in before touching random files again."
+* "Good. Now commit it before the universe changes its mind."
+
+4. Add auto vibe shifting:
+   Do not require manual /mood.
+   Base mood remains stored in emotion_state.json.
+   But each reply should choose a temporary response mood based on the user text:
+
+* frustrated/error -> debug/supportive
+* excited/success -> hype
+* confused/explain -> mentor
+* short/no explain -> focus
+* lol/bruh/funny -> light savage/funny
+* default -> jarvis
+
+5. Add personality rules to Ollama prompt:
+   For normal chat only, include:
+
+* Current base mood
+* Detected user mood
+* Response mood
+* Style rule:
+  "Sound natural, useful, and lightly witty. Do not be cringe. Do not over-explain unless asked. Avoid robotic phrases."
+
+6. Add conversational memory:
+   Use only current session's last 6 turns for follow-up context.
+   Do not use questions.jsonl as answer cache.
+   questions.jsonl remains chat log only.
+
+Example:
+User: what is Python?
+JARVIS answers.
+User: who made it?
+JARVIS should understand "it" means Python from recent context.
+
+7. Add relationship/profile personalization lightly:
+   Use profile.md facts only when useful.
+   Do not keep saying the user's name every reply.
+   Use name sometimes, especially first greeting or encouragement.
+
+8. Add "alive but safe" behavior:
+   For command output, keep output clean.
+   After output, optionally add one short line:
+
+* "That’s clean."
+* "Repo looks calm."
+* "Nothing exploded. Rare."
+
+Do not add emotional fluff to every command.
+
+9. Add /personality command:
+   Shows:
+
+* base mood
+* last detected user mood
+* last response mood
+* active model
+* whether conversation context is enabled
+
+10. Add /resetcontext command:
+    Clears only current session short-term conversation context.
+    Does not delete profile, lessons, commands log, or chat logs.
+
+11. Add /tone <short|normal|detailed>
+    Optional simple setting stored in emotion_state.json.
+
+* short: concise replies
+* normal: balanced
+* detailed: more explanation
+
+12. Keep these memory boundaries:
+
+* profile.md = stable user facts only
+* lessons.jsonl = corrections/learning only
+* questions.jsonl = logs only, never direct answer cache
+* live tools = weather/time/news/current facts
+* conversation_context = current session follow-ups only
+
+13. Make sure routing order is:
+    a. slash commands
+    b. natural command router
+    c. smalltalk/alive handler
+    d. live info router
+    e. debug/error router
+    f. profile identity questions
+    g. lessons lookup
+    h. normal Ollama chat with conversation engine prompt
+
+14. Keep code minimal.
+
+15. No new dependencies.
+
+16. After editing, tell me exactly how to test it.
